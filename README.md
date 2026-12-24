@@ -51,7 +51,6 @@ The project is deployed using AWS S3 Static Website Hosting.
 - Node.js
 - Express.js
 - JavaScript
-- JWT Authentication
 - AWS S3
 - AWS Cloud Infrastructure
 
