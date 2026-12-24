@@ -1,157 +1,48 @@
-# Slotify Server
+# Slotify
 
-![Node.js](https://img.shields.io/badge/Node.js-Backend-green)
-![Status](https://img.shields.io/badge/status-development-yellow)
-![License](https://img.shields.io/badge/license-MIT-blue)
+A real-time appointment booking calendar. Users who join the same room see its appointments, can add and delete them, and get updates instantly.
 
-## Live Demo
-
-The project is deployed on AWS S3 Static Website Hosting:
-
-🌐 http://slotify-v1.s3-website.eu-north-1.amazonaws.com/
-
----
-
-## Overview
-
-Slotify Server is a backend infrastructure project designed to manage API communication, authentication, and server-side logic for the Slotify platform.
-
-The server provides scalable backend functionality and acts as the core communication layer between clients and services.
-
----
-
-## Deployment
-
-The project is deployed using AWS S3 Static Website Hosting.
-
-### Deployment Features
-
-- Cloud hosting via AWS
-- Static website hosting
-- Public access configuration
-- Scalable cloud infrastructure
-- Fast deployment and accessibility
-
----
+**Frontend demo (static files only):** http://slotify-v1.s3-website.eu-north-1.amazonaws.com/
 
 ## Features
+- Rooms: each room has its own appointments
+- Add and delete appointments
+- Real-time updates with Socket.IO
 
-- REST API architecture
-- Authentication system
-- Database integration
-- Client-server communication
-- Secure request handling
-- Modular backend structure
-- Scalable server-side infrastructure
+## Technologies
+- Backend: Node.js, Express, Socket.IO, Prisma, SQLite
+- Frontend: React, Vite, react-big-calendar
 
----
-
-## Technologies Used
-
-- Node.js
-- Express.js
-- JavaScript
-- AWS S3
-- AWS Cloud Infrastructure
-
----
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Maxcer222/slotify-server.git
-```
-
-Install dependencies:
-
+## Run locally
+Server:
 ```bash
 npm install
+npx prisma db push
+node index.js
 ```
-
----
-
-## Usage
-
-Start development server:
-
+Client (second terminal):
 ```bash
+cd client
+npm install
 npm run dev
 ```
 
-Start production server:
+## Socket.IO events
+- `join_room`
+- `add_appointment`
+- `delete_appointment`
 
-```bash
-npm start
-```
-
----
-
-## API Example
-
-```http
-GET /api/users
-POST /api/auth/login
-```
-
----
-
-## Architecture
-
-### Frontend
-- AWS S3 Static Hosting
-
-### Backend
-- Node.js
-- Express.js
-
-### Infrastructure
-- AWS Cloud Services
-
----
-
-## Project Structure
-
+## Project structure
 ```text
-slotify-server/
-│
-├── routes/
-├── controllers/
-├── middleware/
-├── config/
-├── models/
-├── server.js
-├── package.json
-└── README.md
+client/     React frontend
+prisma/     database schema
+index.js    server
 ```
 
----
-
-## Security Notes
-
-This project is intended for educational and development purposes only.
-
----
-
-## Future Improvements
-
-- Docker deployment
-- WebSocket support
-- Advanced authentication
-- Database optimization
-- CloudFront integration
-- HTTPS support
-- CI/CD pipeline
-
----
-
-## License
-
-This project is licensed under the MIT License.
-
----
+## Future improvements
+- Authentication and user roles
+- Input validation and error handling
+- Prevent overlapping appointments
 
 ## Author
-
-Developed by Maxcer222
+Maxcer222
