@@ -1,0 +1,119 @@
+/* --- ЖЕСТКО ФИКСИРУЕМ СВЕТЛУЮ ТЕМУ --- */
+:root {
+  color-scheme: light; /* Запрещаем браузеру инвертировать цвета */
+}
+
+body, html {
+  background-color: #ffffff !important; /* Белый фон навсегда */
+  color: #111827 !important; /* Темно-серый текст */
+  margin: 0;
+  padding: 0;
+}
+
+
+/* --- Global Styles, same for all devices --- */
+.rbc-calendar {
+  height: 80vh !important;
+  font-family: sans-serif;
+}
+
+/* Appointment (Event) styles */
+.rbc-event {
+  background-color: #3b82f6 !important;
+  border-radius: 6px !important;
+  border: none !important;
+  padding: 2px 5px !important;
+  font-size: 0.9rem !important; 
+}
+
+/* Modal styles (Desktop/Base) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* --- Mobile Responsive Styles (CRITICAL FIX) --- */
+@media (max-width: 768px) {
+  
+  /* 1. Simplify the Toolbar (Navigation) */
+  .rbc-toolbar {
+    flex-direction: column; /* Stack vertically for space */
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px; /* Spacing between groups */
+  }
+  
+  .rbc-toolbar-label {
+    width: 100%;
+    text-align: center;
+    font-size: 1.1rem !important;
+    margin-bottom: 5px;
+  }
+  
+  .rbc-btn-group {
+    width: 100%;
+    display: flex;
+    justify-content: space-around; /* Spread buttons evenly */
+  }
+  
+  .rbc-toolbar button {
+    flex: 1; /* Make all buttons the same width */
+    padding: 8px 12px; /* Bigger touch target */
+    font-size: 0.85rem;
+    white-space: nowrap; /* Avoid text wrapping on narrow screens */
+  }
+
+  /* 2. Fix the Time Slot Size - THIS IS THE MAJOR READABILITY FIX */
+  .rbc-timeslot-group {
+    min-height: 55px !important; /* Force a reasonable minimum height per slot (30 min) */
+  }
+  .rbc-time-slot {
+    height: 100% !important; /* Ensure content scales */
+  }
+  
+  .rbc-time-gutter .rbc-label {
+    font-size: 0.75rem; /* Slightly smaller time labels */
+  }
+
+  /* 3. Header spacing */
+  .rbc-header {
+    font-size: 0.8rem;
+    padding: 4px 0;
+  }
+  
+  /* 4. Event appearance */
+  .rbc-event {
+    font-size: 0.75rem !important; /* Slightly smaller font size on mobile */
+  }
+}
